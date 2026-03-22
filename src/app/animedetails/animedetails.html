@@ -1,0 +1,42 @@
+<div class="page" *ngIf="anime">
+  <div class="bg" [style.background-image]="'url(' + anime?.images?.jpg?.large_image_url + ')'">
+  </div>
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="poster-card">
+      <img [src]="anime?.images?.jpg?.large_image_url" alt="poster">
+    </div>
+    <div class="info">
+
+      <h1 class="title">{{ anime?.title }}</h1>
+
+      <div class="meta">
+        ⭐ {{ anime?.score }} / 10 • {{ anime?.rating }} • {{ anime?.year }}
+      </div>
+
+      <div class="stats">
+        <span>Episodes: {{ anime?.episodes }}</span>
+        <span>Status: {{ anime?.status }}</span>
+        <span>Rank: #{{ anime?.rank }}</span>
+      </div>
+
+      <div class="genres">
+        <span *ngFor="let g of anime?.genres" class="genre">
+          {{ g.name }}
+        </span>
+      </div>
+
+      <p class="desc">
+        {{ anime?.synopsis }}
+      </p>
+      <div class="sub-box">
+        <button class="btn">SUBSCRIBE TO WATCH</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+

@@ -1,0 +1,29 @@
+
+<div class="anime-card">
+
+  <div class="image-wrapper">
+    <img [src]="item.images.jpg.large_image_url" alt="anime">
+
+    <div class="overlay">
+      <button class="view-btn" [routerLink]="['/anime', item.mal_id]">
+        View Details
+      </button>
+    </div>
+  </div>
+
+  <div class="card-content">
+
+    <h5 class="title">{{ item.titles[0].title }}</h5>
+    <h6 class="subtitle">{{ item.title_japanese }}</h6>
+
+    <p class="desc">
+      {{ item.synopsis | slice:0:90 }}...
+    </p>
+
+    <div class="footer">
+      <span class="score">⭐ {{ item.score || 'N/A' }}</span>
+    </div>
+
+  </div>
+
+</div>
